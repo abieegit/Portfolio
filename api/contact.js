@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     return
   }
 
-  const key = process.env.WEB3FORMS_ACCESS_KEY
+  const key = String(process.env.WEB3FORMS_ACCESS_KEY || '').trim()
   if (!key) {
     res.status(503).json({ ok: false, error: 'Mail delivery is not configured.' })
     return
@@ -64,7 +64,11 @@ export default async function handler(req, res) {
   try {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': 'Portfolio-Contact/1.0',
+      },
       body: JSON.stringify({
         access_key: key,
         name: checked.name,
@@ -74,13 +78,22 @@ export default async function handler(req, res) {
         message: checked.message,
       }),
     })
-    const data = await r.json().catch(() => ({}))
+    const text = await r.text()
+    let data = {}
+    try {
+      data = JSON.parse(text)
+    } catch {
+      // non-JSON response (e.g. Cloudflare challenge or HTML error)
+    }
     if (!r.ok || data.success === false) {
-      res.status(502).json({ ok: false, error: 'Mail service unavailable' })
+      console.error('Web3Forms rejected request:', r.status, text.slice(0, 300))
+      const detail = typeof data.message === 'string' && data.message.trim() ? data.message.trim() : `Mail service unavailable (${r.status})`
+      res.status(502).json({ ok: false, error: detail })
       return
     }
     res.status(200).json({ ok: true })
-  } catch {
+  } catch (err) {
+    console.error('Web3Forms fetch failed:', err)
     res.status(502).json({ ok: false, error: 'Mail service unavailable' })
   }
 }
