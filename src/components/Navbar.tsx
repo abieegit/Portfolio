@@ -60,13 +60,16 @@ export default function Navbar() {
           </div>
         </nav>
         {open && (
-          <div id="mobile-nav" className="glass mt-2 rounded-[1.4rem] p-3 md:hidden">
-            <div className="flex flex-col">
+          <div
+            id="mobile-nav"
+            className="mt-2 rounded-[1.4rem] border border-[#111318]/10 bg-white p-2.5 shadow-[0_18px_40px_rgba(17,19,24,0.14)] md:hidden"
+          >
+            <div className="flex flex-col gap-1">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  className="rounded-2xl px-4 py-3 text-sm text-[#5c6370] transition hover:bg-white/70 hover:text-[#111318]"
+                  className="rounded-2xl px-4 py-3 text-sm font-medium text-[#111318] transition hover:bg-[#f3f5f9] active:bg-[#e9edf5]"
                   onClick={() => setOpen(false)}
                 >
                   {l.label}
