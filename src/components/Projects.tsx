@@ -22,32 +22,31 @@ export default function Projects() {
             href={featured.live ?? featured.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="group glass relative mb-6 block min-h-[380px] overflow-hidden rounded-[1.5rem] sm:mb-8 sm:min-h-[460px] sm:rounded-[2rem] md:min-h-[520px]"
+            className="glass group mb-6 grid overflow-hidden rounded-[1.5rem] transition hover:-translate-y-1 sm:mb-8 sm:rounded-[2rem] lg:grid-cols-[1.2fr_1fr]"
           >
-            <img
-              src={featured.image}
-              alt={featured.title}
-              className="absolute inset-0 h-full w-full max-w-none object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-white from-45% via-white/95 via-72% to-white/35 md:from-white md:via-white/80 md:to-white/20" />
-            <div className="relative z-10 flex min-h-[380px] flex-col justify-end p-4 sm:min-h-[460px] sm:p-7 md:min-h-[520px] md:p-10">
-              <div className="rounded-[1.2rem] bg-white/88 p-4 shadow-[0_10px_30px_rgba(255,255,255,0.55)] backdrop-blur-md md:rounded-none md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
-                <p className="text-xs tracking-[0.18em] text-[#4d7dff] uppercase">
-                  {featured.eyebrow} · {featured.year}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-semibold sm:text-3xl md:text-4xl">{featured.title}</h3>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#5c6370] md:text-base">{featured.description}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {featured.stack.map((t) => (
-                    <span key={t} className="rounded-full bg-white/70 px-3 py-1 text-[11px]">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-5 flex gap-4 text-sm">
-                  {featured.live && <span className="text-[#4d7dff]">Live ↗</span>}
-                  <span>GitHub ↗</span>
-                </div>
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#111318]/8 bg-[#f4f6fb] lg:aspect-auto lg:min-h-[400px] lg:border-r lg:border-b-0">
+              <img
+                src={featured.image}
+                alt={featured.title}
+                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="flex flex-col justify-center bg-white/85 p-5 backdrop-blur-md sm:p-7 md:p-9">
+              <p className="text-xs tracking-[0.18em] text-[#4d7dff] uppercase">
+                {featured.eyebrow} · {featured.year}
+              </p>
+              <h3 className="mt-3 font-display text-2xl font-semibold sm:text-3xl md:text-4xl">{featured.title}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-[#5c6370] md:text-base">{featured.description}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {featured.stack.map((t) => (
+                  <span key={t} className="rounded-full bg-[#f2f4f8] px-3 py-1 text-[11px] font-medium text-[#111318]/80">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 flex gap-4 text-sm font-medium">
+                {featured.live && <span className="text-[#4d7dff]">Live ↗</span>}
+                <span>GitHub ↗</span>
               </div>
             </div>
           </a>
@@ -57,35 +56,38 @@ export default function Projects() {
           {rest.map((p) => (
             <article
               key={p.id}
-              className="glass group relative min-h-[360px] overflow-hidden rounded-[1.4rem] transition hover:-translate-y-1 sm:min-h-[420px] sm:rounded-[1.8rem]"
+              className="glass group flex flex-col overflow-hidden rounded-[1.4rem] transition hover:-translate-y-1 sm:rounded-[1.8rem]"
             >
-              <img
-                src={p.image}
-                alt={p.title}
-                className="absolute inset-0 h-full w-full max-w-none object-cover object-top transition duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-white from-45% via-white/95 via-72% to-white/35 md:from-white md:via-white/82 md:to-white/25" />
-              <div className="relative z-10 flex min-h-[360px] flex-col justify-end p-4 sm:min-h-[420px] sm:p-7">
-                <div className="rounded-[1.2rem] bg-white/88 p-4 shadow-[0_10px_30px_rgba(255,255,255,0.55)] backdrop-blur-md md:rounded-none md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#111318]/8 bg-[#f4f6fb]">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between bg-white/85 p-5 backdrop-blur-md sm:p-7">
+                <div>
                   <p className="text-[11px] tracking-[0.18em] text-[#4d7dff] uppercase">
                     {p.eyebrow} · {p.year}
                   </p>
                   <h3 className="mt-2 font-display text-xl font-semibold sm:text-2xl md:text-3xl">{p.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#5c6370]">{p.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                </div>
+                <div>
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {p.stack.map((t) => (
-                      <span key={t} className="rounded-full bg-white/70 px-2.5 py-1 text-[11px]">
+                      <span key={t} className="rounded-full bg-[#f2f4f8] px-2.5 py-1 text-[11px] font-medium text-[#111318]/80">
                         {t}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-5 flex gap-4 text-sm">
+                  <div className="mt-5 flex gap-4 text-sm font-medium">
                     {p.live && (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-[#4d7dff]">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-[#4d7dff] hover:underline">
                         Live ↗
                       </a>
                     )}
-                    <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" className="hover:underline">
                       GitHub ↗
                     </a>
                   </div>
